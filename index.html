@@ -152,14 +152,24 @@ document.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{filter(t.dataset.f)
 .pd-thumbs img.on{border-color:#c00}
 .pd-x{position:absolute;right:14px;top:10px;font-size:26px;cursor:pointer;border:0;background:none}
 .card{cursor:pointer}
+.cthumbs{display:flex;gap:6px;padding:8px 10px;background:#fff;overflow-x:auto}
+.cthumbs img{width:46px;height:46px;object-fit:cover;border:2px solid #e2e2e2;border-radius:6px;cursor:pointer;flex:0 0 auto}
+.cthumbs img.on,.cthumbs img:hover{border-color:#d8232a}
 </style>
 <div id="pd"><div class="pd-box"><button class="pd-x" onclick="document.getElementById('pd').classList.remove('open')">×</button>
 <h2 id="pd-t"></h2><div class="pd-main" id="pd-m"><img id="pd-i"></div><p style="color:#666">Hover / click image to zoom · 悬停或点击放大看细节</p><div class="pd-thumbs" id="pd-th"></div><p id="pd-d"></p></div></div>
 <script>
 const GALLERY={"p1": ["img/p1-1.jpg", "img/p1-2.jpg", "img/p1-3.jpg", "img/p1-4.jpg", "img/p1-5.jpg", "img/p1-6.jpg", "img/p1-7.jpg", "img/p1-8.jpg"], "p2": ["img/p2-1.jpg", "img/p2-2.jpg", "img/p2-3.jpg", "img/p2-4.jpg", "img/p2-5.jpg", "img/p2-6.jpg", "img/p2-7.jpg", "img/p2-8.jpg"], "p3": ["img/p3-1.jpg", "img/p3-2.jpg", "img/p3-3.jpg", "img/p3-4.jpg", "img/p3-5.jpg", "img/p3-6.jpg", "img/p3-7.jpg", "img/p3-8.jpg"], "p4": ["img/p4-1.jpg", "img/p4-2.jpg", "img/p4-3.jpg", "img/p4-4.jpg", "img/p4-5.jpg", "img/p4-6.jpg", "img/p4-7.jpg"], "p5": ["img/p5-1.jpg", "img/p5-2.jpg", "img/p5-3.jpg", "img/p5-4.jpg", "img/p5-5.jpg", "img/p5-6.jpg", "img/p5-7.jpg", "img/p5-8.jpg"], "p6": ["img/p6.jpg"], "p7": ["img/p7.jpg"], "p8": ["img/p8.jpg"], "p9": ["img/p9.jpg"], "p10": ["img/p10.jpg"], "p11": ["img/p11.jpg"], "p12": ["img/p12.jpg"], "p13": ["img/p13.jpg"], "p14": ["img/p14.jpg"], "p15": ["img/p15.jpg"], "p16": ["img/p16.jpg"], "p17": ["img/p17.jpg"], "p18": ["img/p18.jpg"]};
 document.querySelectorAll('.card').forEach(c=>{
+ const mimg=c.querySelector('.ph img');const k0=(mimg.getAttribute('src').match(/p\d+/)||[])[0];
+ const strip=document.createElement('div');strip.className='cthumbs';
+ (GALLERY[k0]||[]).forEach((src,i)=>{const t=document.createElement('img');t.src=src;t.loading='lazy';t.alt='';if(!i)t.className='on';
+  const swap=e=>{e.stopPropagation();e.preventDefault();mimg.src=src;strip.querySelectorAll('img').forEach(x=>x.classList.remove('on'));t.classList.add('on')};
+  t.addEventListener('mouseenter',swap);t.addEventListener('click',swap);strip.appendChild(t)});
+ c.querySelector('.ph').after(strip);
  c.addEventListener('click',e=>{
-  if(e.target.closest('a'))return;
+  if(e.target.closest('.btn'))return;
+  e.preventDefault();
   const img=c.querySelector('img');const key=(img.getAttribute('src').match(/p\d+/)||[])[0];
   const imgs=GALLERY[key]||[img.getAttribute('src')];
   document.getElementById('pd-t').textContent=c.querySelector('h3')?.textContent||'';
